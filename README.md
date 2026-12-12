@@ -4,7 +4,7 @@
 
 Your API has no docs because writing them by hand loses to shipping. This skill scans your real Next.js and Express routes, extracts every endpoint, param, body field, and status code with file:line proof, scores completeness /100, and writes API.md — never inventing a field.
 
-**[Get the full skill on Agensi — $9.99](https://www.agensi.io/r/MASBOY?to=/creators/masboyalexandria)** · This repository is a **showcase**: real output from a real run. The full skill (scanner script + instructions) is on Agensi; no paid source is in this repo.
+**[Get the full skill on Agensi — $9.99](https://www.agensi.io/r/MASBOY?to=/skills/no-api-docs-generate-them-from-your-real-routes)** · This repository is a **showcase**: real output from a real run. The full skill (scanner script + instructions) is on Agensi; no paid source is in this repo.
 
 ## Real proof (PredArena, re-run 11 Dec 2026)
 
