@@ -1,0 +1,452 @@
+{
+  "tool": "api-doc-generator",
+  "version": "1.0.0",
+  "project": "solana-perps/app",
+  "scan": {
+    "filesScanned": 27,
+    "nextRouteFiles": 5,
+    "expressFiles": 0
+  },
+  "summary": {
+    "endpoints": 5,
+    "byMethod": {
+      "GET": 4,
+      "POST": 1
+    },
+    "queryParams": 8,
+    "pathParams": 1,
+    "headerParams": 0,
+    "bodyFields": 1,
+    "distinctStatuses": [
+      200,
+      400,
+      404,
+      502
+    ],
+    "errorResponses": 11,
+    "todos": 8,
+    "descriptionTodos": 5
+  },
+  "score": {
+    "total": 92,
+    "max": 100,
+    "formula": "score = 30×(endpoints with status/total) + 25×(endpoints with error response/total) + 25×(endpoints with inputs accounted/total) + 20×(endpoints with success shape/total), rounded",
+    "components": [
+      {
+        "id": "status-coverage",
+        "label": "Endpoints with ≥1 documented status code",
+        "weight": 30,
+        "numerator": 5,
+        "denominator": 5,
+        "earned": 30
+      },
+      {
+        "id": "error-coverage",
+        "label": "Endpoints with ≥1 documented error response",
+        "weight": 25,
+        "numerator": 5,
+        "denominator": 5,
+        "earned": 25
+      },
+      {
+        "id": "input-coverage",
+        "label": "Endpoints whose inputs are fully accounted for",
+        "weight": 25,
+        "numerator": 5,
+        "denominator": 5,
+        "earned": 25
+      },
+      {
+        "id": "shape-coverage",
+        "label": "Endpoints with a documented success response shape",
+        "weight": 20,
+        "numerator": 3,
+        "denominator": 5,
+        "earned": 12
+      }
+    ]
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/balances",
+      "framework": "nextjs-app-router",
+      "source": {
+        "file": "app/api/balances/route.ts",
+        "line": 12
+      },
+      "params": [
+        {
+          "name": "owner",
+          "in": "query",
+          "required": true,
+          "default": null,
+          "type": "string",
+          "source": {
+            "file": "app/api/balances/route.ts",
+            "line": 13
+          },
+          "note": "empty/invalid value → 400"
+        },
+        {
+          "name": "fresh",
+          "in": "query",
+          "required": false,
+          "default": null,
+          "type": "string",
+          "source": {
+            "file": "app/api/balances/route.ts",
+            "line": 20
+          },
+          "note": "optional flag; compared to \"1\""
+        }
+      ],
+      "bodyFields": [],
+      "responses": [
+        {
+          "status": 400,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "invalid owner",
+          "source": {
+            "file": "app/api/balances/route.ts",
+            "line": 17
+          }
+        },
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": null,
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/balances/route.ts",
+            "line": 21
+          }
+        },
+        {
+          "status": 502,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "failed to load balances",
+          "source": {
+            "file": "app/api/balances/route.ts",
+            "line": 23
+          }
+        }
+      ],
+      "todos": [
+        "Response shape for 200 is built by getBalances() — document its return type.",
+        "Confirm whether auth is required — none was detected in this handler."
+      ],
+      "curl": "curl \"https://YOUR_HOST/api/balances?owner=<owner>&fresh=<fresh>\""
+    },
+    {
+      "method": "POST",
+      "path": "/api/faucet",
+      "framework": "nextjs-app-router",
+      "source": {
+        "file": "app/api/faucet/route.ts",
+        "line": 246
+      },
+      "params": [],
+      "bodyFields": [
+        {
+          "name": "wallet",
+          "type": "string",
+          "required": true,
+          "source": {
+            "file": "app/api/faucet/route.ts",
+            "line": 249
+          },
+          "note": "validated in handler; invalid → 400"
+        }
+      ],
+      "responses": [
+        {
+          "status": 400,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "invalid body",
+          "source": {
+            "file": "app/api/faucet/route.ts",
+            "line": 252
+          }
+        },
+        {
+          "status": 400,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "invalid wallet",
+          "source": {
+            "file": "app/api/faucet/route.ts",
+            "line": 258
+          }
+        },
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": "{ faucet, dripSig, dripStatus, dripError, usdcDripSig, usdcDripError, balances }",
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/faucet/route.ts",
+            "line": 317
+          }
+        }
+      ],
+      "todos": [
+        "Confirm whether auth is required — none was detected in this handler."
+      ],
+      "curl": "curl -X POST \"https://YOUR_HOST/api/faucet\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"wallet\":\"<wallet>\"}'"
+    },
+    {
+      "method": "GET",
+      "path": "/api/market/{pda}",
+      "framework": "nextjs-app-router",
+      "source": {
+        "file": "app/api/market/[pda]/route.ts",
+        "line": 12
+      },
+      "params": [
+        {
+          "name": "pda",
+          "in": "path",
+          "required": true,
+          "default": null,
+          "type": "string",
+          "source": {
+            "file": "app/api/market/[pda]/route.ts",
+            "line": 13
+          },
+          "note": null
+        }
+      ],
+      "bodyFields": [],
+      "responses": [
+        {
+          "status": 404,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "market not found",
+          "source": {
+            "file": "app/api/market/[pda]/route.ts",
+            "line": 17
+          }
+        },
+        {
+          "status": 404,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "market not found",
+          "source": {
+            "file": "app/api/market/[pda]/route.ts",
+            "line": 21
+          }
+        },
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": null,
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/market/[pda]/route.ts",
+            "line": 22
+          }
+        },
+        {
+          "status": 502,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "failed to load market",
+          "source": {
+            "file": "app/api/market/[pda]/route.ts",
+            "line": 24
+          }
+        }
+      ],
+      "todos": [
+        "Response shape for 200 is built by getMarketDetail() — document its return type.",
+        "Confirm whether auth is required — none was detected in this handler."
+      ],
+      "curl": "curl \"https://YOUR_HOST/api/market/<pda>\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/markets",
+      "framework": "nextjs-app-router",
+      "source": {
+        "file": "app/api/markets/route.ts",
+        "line": 11
+      },
+      "params": [
+        {
+          "name": "featured",
+          "in": "query",
+          "required": false,
+          "default": null,
+          "type": "string",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 15
+          },
+          "note": "optional flag; compared to \"1\""
+        },
+        {
+          "name": "tab",
+          "in": "query",
+          "required": false,
+          "default": "live",
+          "type": "MarketTab",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 26
+          },
+          "note": null
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "required": false,
+          "default": "activity",
+          "type": "MarketSort",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 27
+          },
+          "note": null
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "required": false,
+          "default": "",
+          "type": "string",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 28
+          },
+          "note": null
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "default": "60",
+          "type": "number",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 29
+          },
+          "note": "clamped 1–200"
+        }
+      ],
+      "bodyFields": [],
+      "responses": [
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": "{ featured }",
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 18
+          }
+        },
+        {
+          "status": 502,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "failed to load featured markets",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 20
+          }
+        },
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": null,
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 32
+          }
+        },
+        {
+          "status": 502,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "failed to load markets",
+          "source": {
+            "file": "app/api/markets/route.ts",
+            "line": 34
+          }
+        }
+      ],
+      "todos": [
+        "Response shape for 200 is built by listMarkets() — document its return type.",
+        "Confirm whether auth is required — none was detected in this handler."
+      ],
+      "curl": "curl \"https://YOUR_HOST/api/markets?featured=<featured>&tab=<tab>&sort=<sort>&q=<q>&limit=<limit>\""
+    },
+    {
+      "method": "GET",
+      "path": "/api/portfolio",
+      "framework": "nextjs-app-router",
+      "source": {
+        "file": "app/api/portfolio/route.ts",
+        "line": 12
+      },
+      "params": [
+        {
+          "name": "owner",
+          "in": "query",
+          "required": true,
+          "default": null,
+          "type": "string",
+          "source": {
+            "file": "app/api/portfolio/route.ts",
+            "line": 13
+          },
+          "note": "empty/invalid value → 400"
+        }
+      ],
+      "bodyFields": [],
+      "responses": [
+        {
+          "status": 400,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "invalid owner",
+          "source": {
+            "file": "app/api/portfolio/route.ts",
+            "line": 17
+          }
+        },
+        {
+          "status": 200,
+          "kind": "success",
+          "shape": "{ positions }",
+          "errorMessage": null,
+          "source": {
+            "file": "app/api/portfolio/route.ts",
+            "line": 21
+          }
+        },
+        {
+          "status": 502,
+          "kind": "error",
+          "shape": "{ error }",
+          "errorMessage": "failed to load portfolio",
+          "source": {
+            "file": "app/api/portfolio/route.ts",
+            "line": 23
+          }
+        }
+      ],
+      "todos": [
+        "Confirm whether auth is required — none was detected in this handler."
+      ],
+      "curl": "curl \"https://YOUR_HOST/api/portfolio?owner=<owner>\""
+    }
+  ]
+}
